@@ -1,7 +1,8 @@
-// src/components/ProfileTab.tsx — FINAL CLEAN VERSION
+// src/components/ProfileTab.tsx — FINAL FIXED VERSION
 import { useState, useRef } from "react";
 import { auth } from "../lib/firebase";
 import { format } from "date-fns";
+import { Expense } from "../lib/firestore"; // <--- IMPORT SHARED INTERFACE
 import { 
   User, Camera, Sun, Moon, Globe, Bell, Download, Upload, 
   Trash2, LogOut, Lock, Settings, Edit2, X, Check 
@@ -15,7 +16,9 @@ const CURRENCIES = [
   { code: "GBP", symbol: "£", rate: 0.0078 },
 ];
 
-interface Expense { amount: number; date: any; receiptUrl?: string; category: string; }
+// REMOVED local Expense interface to avoid conflict
+// interface Expense { ... } 
+
 interface Badge { id: string; name: string; icon: any; desc: string; earned: boolean; requirement: string; }
 
 export default function ProfileTab({ 
@@ -26,7 +29,7 @@ export default function ProfileTab({
   setCurrency,
   badges 
 }: { 
-  expenses: Expense[]; 
+  expenses: Expense[]; // Uses the imported type (compatible with null)
   darkMode: boolean; 
   setDarkMode: (v: boolean) => void;
   currency: string;
